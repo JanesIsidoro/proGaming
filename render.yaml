@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: codequiz-backend
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install && npm run build && npx prisma migrate deploy
+    startCommand: npm run start
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://codequiz-frontend.onrender.com
+      - key: ANTHROPIC_API_KEY
+        sync: false
+
+  - type: web
+    name: codequiz-frontend
+    runtime: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_BACKEND_URL
+        value: https://codequiz-backend.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

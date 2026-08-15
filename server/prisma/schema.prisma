@@ -1,0 +1,36 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Category {
+  id        String     @id @default(uuid())
+  name      String
+  slug      String     @unique
+  questions Question[]
+}
+
+model Question {
+  id                 String     @id @default(uuid())
+  title              String
+  codeSnippet        String?
+  language           String?
+  difficulty         Difficulty
+  options            String[]
+  correctOptionIndex Int
+  timeLimitSeconds   Int        @default(20)
+  explanation        String?
+  categoryId         String
+  category           Category   @relation(fields: [categoryId], references: [id])
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}

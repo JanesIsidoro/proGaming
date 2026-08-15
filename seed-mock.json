@@ -1,0 +1,585 @@
+{
+  "categories": [
+    { "slug": "javascript", "name": "JavaScript / TypeScript" },
+    { "slug": "python", "name": "Python" },
+    { "slug": "html-css", "name": "HTML / CSS & Web" },
+    { "slug": "sql", "name": "SQL & Databases" },
+    { "slug": "dsa", "name": "Data Structures & Algorithms" },
+    { "slug": "logic", "name": "Logic & Code Gotchas" }
+  ],
+  "questions": [
+    {
+      "categorySlug": "javascript",
+      "title": "What does this code print?",
+      "codeSnippet": "console.log(typeof null);",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "options": ["\"object\"", "\"null\"", "\"undefined\"", "\"number\""],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 15,
+      "explanation": "typeof null returns \"object\" — a long-standing JavaScript quirk kept for backwards compatibility."
+    },
+    {
+      "categorySlug": "javascript",
+      "title": "What is arr.length after this code runs?",
+      "codeSnippet": "let arr = [1, 2, 3];\narr.push(4);\nconsole.log(arr.length);",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "options": ["3", "4", "undefined", "Error"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 15,
+      "explanation": "push() adds the item to the end of the array, so the array now has 4 elements."
+    },
+    {
+      "categorySlug": "javascript",
+      "title": "What does this code print?",
+      "codeSnippet": "console.log(`Total: ${2 + 2}`);",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "options": ["\"Total: 2+2\"", "\"Total: 4\"", "\"${2+2}\"", "Error"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 15,
+      "explanation": "Template literals evaluate the expression inside ${} before assembling the final string."
+    },
+    {
+      "categorySlug": "javascript",
+      "title": "What value is logged on the second call?",
+      "codeSnippet": "function makeCounter() {\n  let count = 0;\n  return function () {\n    count++;\n    return count;\n  };\n}\nconst counter = makeCounter();\ncounter();\nconsole.log(counter());",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "options": ["1", "2", "0", "undefined"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 20,
+      "explanation": "The closure keeps 'count' alive across calls; the first call brings count to 1 (discarded), the second to 2."
+    },
+    {
+      "categorySlug": "javascript",
+      "title": "What is the result of this comparison?",
+      "codeSnippet": "console.log([] == false);",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "options": ["true", "false", "Error", "undefined"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 20,
+      "explanation": "With ==, [] becomes \"\" and then 0; false also becomes 0. 0 == 0 is true — a classic type-coercion gotcha."
+    },
+    {
+      "categorySlug": "javascript",
+      "title": "In what order do the logs appear?",
+      "codeSnippet": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "options": ["A B C", "A C B", "B A C", "C A B"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 20,
+      "explanation": "setTimeout, even with 0ms, schedules the callback on the macrotask queue, which only runs after the synchronous code."
+    },
+    {
+      "categorySlug": "javascript",
+      "title": "What does this code print?",
+      "codeSnippet": "const obj = {\n  value: 42,\n  getValue: function () {\n    return (() => this.value)();\n  },\n};\nconsole.log(obj.getValue());",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "options": ["42", "undefined", "NaN", "Error"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 25,
+      "explanation": "Arrow functions have no 'this' of their own; they inherit the lexical 'this' from getValue, which is obj."
+    },
+    {
+      "categorySlug": "javascript",
+      "title": "What is logged in the end?",
+      "codeSnippet": "Promise.resolve(1)\n  .then((v) => {\n    throw new Error(\"fail\");\n  })\n  .catch((e) => 2)\n  .then((v) => console.log(v));",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "options": ["1", "2", "\"fail\"", "Error: fail"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 25,
+      "explanation": "catch() intercepts the thrown error and returns 2, which flows into the next then()."
+    },
+    {
+      "categorySlug": "python",
+      "title": "What is the type of the result of 3/2 in Python 3?",
+      "codeSnippet": "print(type(3 / 2))",
+      "language": "python",
+      "difficulty": "EASY",
+      "options": ["<class 'int'>", "<class 'float'>", "<class 'double'>", "Error"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 15,
+      "explanation": "In Python 3, the / operator always performs true division (float), even between two integers."
+    },
+    {
+      "categorySlug": "python",
+      "title": "What does this code print?",
+      "codeSnippet": "x = [1, 2, 3]\ny = x\ny.append(4)\nprint(x)",
+      "language": "python",
+      "difficulty": "EASY",
+      "options": ["[1, 2, 3]", "[1, 2, 3, 4]", "Error", "[4]"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 15,
+      "explanation": "Lists are mutable; y references the same object as x, so appending to y also affects x."
+    },
+    {
+      "categorySlug": "python",
+      "title": "What does this code print?",
+      "codeSnippet": "print(\"Hello\"[::-1])",
+      "language": "python",
+      "difficulty": "EASY",
+      "options": ["Hello", "olleH", "Error", "H"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 15,
+      "explanation": "The [::-1] slice walks the string backwards, reversing it."
+    },
+    {
+      "categorySlug": "python",
+      "title": "What do these two calls print, in order?",
+      "codeSnippet": "def add_item(item, items=[]):\n    items.append(item)\n    return items\n\nprint(add_item(1))\nprint(add_item(2))",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "options": ["[1] then [2]", "[1] then [1, 2]", "[1] then [1]", "Error"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 20,
+      "explanation": "Mutable default arguments are created only once and shared across calls — a classic Python gotcha."
+    },
+    {
+      "categorySlug": "python",
+      "title": "What does this list comprehension produce?",
+      "codeSnippet": "squares = [x * x for x in range(5) if x % 2 == 0]\nprint(squares)",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "options": ["[0, 4, 16]", "[0, 1, 4, 9, 16]", "[1, 9]", "Error"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 20,
+      "explanation": "range(5) generates 0-4; only the even ones (0, 2, 4) pass the filter, then get squared: 0, 4, 16."
+    },
+    {
+      "categorySlug": "python",
+      "title": "What does this code print?",
+      "codeSnippet": "age = 7\nprint(f\"{age:03d}\")",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "options": ["7", "007", "07", "Error"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 20,
+      "explanation": "The :03d specifier pads the number with leading zeros up to 3 digits."
+    },
+    {
+      "categorySlug": "python",
+      "title": "What does this code print?",
+      "codeSnippet": "def decorator(func):\n    def wrapper(*args):\n        return func(*args) * 2\n    return wrapper\n\n@decorator\ndef add(a, b):\n    return a + b\n\nprint(add(3, 4))",
+      "language": "python",
+      "difficulty": "HARD",
+      "options": ["7", "14", "Error", "None"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 25,
+      "explanation": "The decorator wraps add: it calls the original function (returning 7) and doubles the result, returning 14."
+    },
+    {
+      "categorySlug": "python",
+      "title": "What does this code print?",
+      "codeSnippet": "def gen():\n    yield 1\n    yield 2\n    yield 3\n\ng = gen()\nprint(next(g) + next(g))",
+      "language": "python",
+      "difficulty": "HARD",
+      "options": ["1", "2", "3", "Error"],
+      "correctOptionIndex": 2,
+      "timeLimitSeconds": 25,
+      "explanation": "Each call to next() advances the generator: the first returns 1, the second returns 2. 1 + 2 = 3."
+    },
+    {
+      "categorySlug": "html-css",
+      "title": "Which HTML tag makes text bold?",
+      "codeSnippet": null,
+      "language": "html",
+      "difficulty": "EASY",
+      "options": ["<b>", "<i>", "<u>", "<small>"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 15,
+      "explanation": "The <b> tag visually renders its contained text in bold."
+    },
+    {
+      "categorySlug": "html-css",
+      "title": "Which CSS selector styles every element with the class 'card'?",
+      "codeSnippet": null,
+      "language": "css",
+      "difficulty": "EASY",
+      "options": [".card", "#card", "card", "*card"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 15,
+      "explanation": "The leading dot (.) marks a class selector in CSS."
+    },
+    {
+      "categorySlug": "html-css",
+      "title": "In the default CSS box model (content-box), what does 'width' NOT include by default?",
+      "codeSnippet": null,
+      "language": "css",
+      "difficulty": "EASY",
+      "options": ["padding and border", "only margin", "only padding", "the content"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 15,
+      "explanation": "By default (box-sizing: content-box), width defines only the content area; padding and border are added on top of it."
+    },
+    {
+      "categorySlug": "html-css",
+      "title": "What does 'justify-content: center' do in a flex container?",
+      "codeSnippet": ".container {\n  display: flex;\n  justify-content: center;\n}",
+      "language": "css",
+      "difficulty": "MEDIUM",
+      "options": [
+        "Centers the items along the main axis",
+        "Centers the items along the cross axis",
+        "Stretches the items to fill the container",
+        "Has no effect without align-items"
+      ],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 20,
+      "explanation": "justify-content controls alignment along the flex container's main axis (horizontal, by default)."
+    },
+    {
+      "categorySlug": "html-css",
+      "title": "Which selector has the HIGHEST specificity?",
+      "codeSnippet": null,
+      "language": "css",
+      "difficulty": "MEDIUM",
+      "options": ["#header", ".header", "div.header", "header"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 20,
+      "explanation": "ID selectors (#header) have higher specificity than classes, attributes, or tag selectors."
+    },
+    {
+      "categorySlug": "html-css",
+      "title": "Which HTML5 semantic element is most appropriate for a site's main navigation?",
+      "codeSnippet": null,
+      "language": "html",
+      "difficulty": "MEDIUM",
+      "options": ["<nav>", "<div>", "<section>", "<header>"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 20,
+      "explanation": "<nav> was created specifically to group blocks of navigation links."
+    },
+    {
+      "categorySlug": "html-css",
+      "title": "With no positioned ancestor, what are 'top' and 'right' calculated relative to?",
+      "codeSnippet": ".box {\n  position: absolute;\n  top: 0;\n  right: 0;\n}",
+      "language": "css",
+      "difficulty": "HARD",
+      "options": [
+        "The initial containing block (viewport)",
+        "The immediate parent element",
+        "The <body> element only",
+        "It will have no effect"
+      ],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 25,
+      "explanation": "Without a relative/absolute/fixed/sticky ancestor, the element is positioned relative to the initial containing block (viewport)."
+    },
+    {
+      "categorySlug": "html-css",
+      "title": "Does an element with 'position: static' respect the 'z-index' property?",
+      "codeSnippet": null,
+      "language": "css",
+      "difficulty": "HARD",
+      "options": [
+        "No, z-index only works on positioned elements (relative, absolute, fixed, sticky)",
+        "Yes, always",
+        "Yes, but only with display: flex",
+        "No, z-index has been deprecated"
+      ],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 25,
+      "explanation": "z-index is ignored on elements with position: static (the default value)."
+    },
+    {
+      "categorySlug": "sql",
+      "title": "What does this query return?",
+      "codeSnippet": "SELECT * FROM users WHERE age > 18;",
+      "language": "sql",
+      "difficulty": "EASY",
+      "options": [
+        "All users older than 18",
+        "All users exactly 18 years old",
+        "All users",
+        "A syntax error"
+      ],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 15,
+      "explanation": "WHERE age > 18 filters only the rows where age is strictly greater than 18."
+    },
+    {
+      "categorySlug": "sql",
+      "title": "Which SQL command removes an entire table from the database?",
+      "codeSnippet": null,
+      "language": "sql",
+      "difficulty": "EASY",
+      "options": ["DROP TABLE", "DELETE TABLE", "REMOVE TABLE", "TRUNCATE DATABASE"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 15,
+      "explanation": "DROP TABLE removes the table and its structure entirely from the database."
+    },
+    {
+      "categorySlug": "sql",
+      "title": "Which clause is used to sort query results?",
+      "codeSnippet": null,
+      "language": "sql",
+      "difficulty": "EASY",
+      "options": ["ORDER BY", "SORT BY", "GROUP BY", "ARRANGE BY"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 15,
+      "explanation": "ORDER BY is the standard SQL clause for sorting a query's result set."
+    },
+    {
+      "categorySlug": "sql",
+      "title": "What does the HAVING clause do here?",
+      "codeSnippet": "SELECT department, COUNT(*)\nFROM employees\nGROUP BY department\nHAVING COUNT(*) > 5;",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "options": [
+        "Filters groups after aggregation, keeping only departments with more than 5 employees",
+        "Filters rows before GROUP BY",
+        "Is equivalent to WHERE and can replace it in any case",
+        "Causes an error, since HAVING requires ORDER BY"
+      ],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 20,
+      "explanation": "HAVING filters results that are already grouped/aggregated, unlike WHERE which filters rows before grouping."
+    },
+    {
+      "categorySlug": "sql",
+      "title": "Which JOIN returns all rows from the left table, even without a match on the right?",
+      "codeSnippet": null,
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "options": ["LEFT JOIN", "INNER JOIN", "RIGHT JOIN", "CROSS JOIN"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 20,
+      "explanation": "LEFT JOIN preserves every row from the left table, filling in NULL when there's no match."
+    },
+    {
+      "categorySlug": "sql",
+      "title": "Why does this query never return rows, even if some emails are null?",
+      "codeSnippet": "SELECT * FROM users WHERE email = NULL;",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "options": [
+        "Because NULL isn't equal to anything, not even itself — you need IS NULL",
+        "Because the email column can't be NULL",
+        "It's a syntax error and the query won't run",
+        "Because NULL is treated as an empty string"
+      ],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 20,
+      "explanation": "In SQL, comparisons with NULL using = always evaluate to UNKNOWN; you must use IS NULL instead."
+    },
+    {
+      "categorySlug": "sql",
+      "title": "What relationship is this self-join modeling?",
+      "codeSnippet": "SELECT a.name, b.name\nFROM employees a, employees b\nWHERE a.manager_id = b.id;",
+      "language": "sql",
+      "difficulty": "HARD",
+      "options": [
+        "An employee and their manager, who is also an employee in the same table",
+        "Two different departments",
+        "A random cross join",
+        "An error, since you can't use the same table twice"
+      ],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 25,
+      "explanation": "The self-join joins the employees table with itself to relate each employee to their manager's record."
+    },
+    {
+      "categorySlug": "sql",
+      "title": "On a table with millions of rows, what MOST improves the performance of a WHERE on a heavily-filtered column?",
+      "codeSnippet": null,
+      "language": "sql",
+      "difficulty": "HARD",
+      "options": ["An INDEX on the column", "A VIEW", "An extra JOIN", "A UNIQUE constraint"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 25,
+      "explanation": "An index lets the database locate rows without scanning the entire table, drastically speeding up the WHERE clause."
+    },
+    {
+      "categorySlug": "dsa",
+      "title": "What is the time complexity of accessing an array element by index?",
+      "codeSnippet": null,
+      "language": null,
+      "difficulty": "EASY",
+      "options": ["O(1)", "O(n)", "O(log n)", "O(n²)"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 15,
+      "explanation": "Arrays support direct access by index, computed as base address + offset — constant time."
+    },
+    {
+      "categorySlug": "dsa",
+      "title": "A stack follows which ordering principle?",
+      "codeSnippet": null,
+      "language": null,
+      "difficulty": "EASY",
+      "options": ["LIFO (Last In, First Out)", "FIFO (First In, First Out)", "Random order", "Priority order"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 15,
+      "explanation": "In a stack, the last element pushed is always the first one popped."
+    },
+    {
+      "categorySlug": "dsa",
+      "title": "For binary search to work correctly, the array must be:",
+      "codeSnippet": null,
+      "language": null,
+      "difficulty": "EASY",
+      "options": ["Sorted", "Free of duplicates", "Even in length", "Stored as a linked list"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 15,
+      "explanation": "Binary search relies on sortedness to discard half of the search space at each step."
+    },
+    {
+      "categorySlug": "dsa",
+      "title": "What value is printed?",
+      "codeSnippet": "function sumTo(n) {\n  if (n <= 0) return 0;\n  return n + sumTo(n - 1);\n}\nconsole.log(sumTo(4));",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "options": ["10", "9", "4", "Stack overflow error"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 20,
+      "explanation": "sumTo(4) = 4 + 3 + 2 + 1 + 0 = 10, summed recursively down to the base case n <= 0."
+    },
+    {
+      "categorySlug": "dsa",
+      "title": "What is the total time complexity of this code?",
+      "codeSnippet": "for (let i = 0; i < n; i++) {\n  for (let j = 0; j < n; j++) {\n    // O(1) work\n  }\n}",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "options": ["O(n²)", "O(n)", "O(n log n)", "O(2n)"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 20,
+      "explanation": "Two nested loops, each iterating n times, result in n × n = O(n²) operations."
+    },
+    {
+      "categorySlug": "dsa",
+      "title": "Inserting an element at the head of a linked list has complexity:",
+      "codeSnippet": null,
+      "language": null,
+      "difficulty": "MEDIUM",
+      "options": ["O(1)", "O(n)", "O(log n)", "O(n²)"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 20,
+      "explanation": "You just create the new node and point it at the old head — no need to shift other elements."
+    },
+    {
+      "categorySlug": "dsa",
+      "title": "What is Quicksort's worst-case time complexity, and when does it typically occur?",
+      "codeSnippet": null,
+      "language": null,
+      "difficulty": "HARD",
+      "options": [
+        "O(n²), when the chosen pivot is always the smallest or largest element",
+        "O(n log n), always",
+        "O(n), when the array is already sorted",
+        "O(log n), in the best case"
+      ],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 25,
+      "explanation": "If the pivot always splits the array in a highly unbalanced way, Quicksort degrades to O(n²)."
+    },
+    {
+      "categorySlug": "dsa",
+      "title": "With heavy collisions in a hash table (a poor hash function), what's the worst case for lookup?",
+      "codeSnippet": null,
+      "language": null,
+      "difficulty": "HARD",
+      "options": [
+        "O(n), since it can degenerate into a linked list within the bucket",
+        "O(1), always, regardless of collisions",
+        "O(log n), since it uses binary search internally",
+        "O(n²), always"
+      ],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 25,
+      "explanation": "With excessive collisions, all elements can land in the same bucket, making lookup linear."
+    },
+    {
+      "categorySlug": "logic",
+      "title": "What does this code print?",
+      "codeSnippet": "console.log(1 + \"1\");",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "options": ["2", "\"11\"", "NaN", "Error"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 15,
+      "explanation": "When one operand is a string, + performs concatenation instead of addition: 1 becomes \"1\" and the result is \"11\"."
+    },
+    {
+      "categorySlug": "logic",
+      "title": "What does this code print?",
+      "codeSnippet": "console.log(3 > 2 > 1);",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "options": ["true", "false", "Error", "1"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 15,
+      "explanation": "3 > 2 evaluates to true (1); then 1 > 1 evaluates to false — comparisons aren't chained in JS."
+    },
+    {
+      "categorySlug": "logic",
+      "title": "What does this code print?",
+      "codeSnippet": "let x;\nconsole.log(x === undefined);",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "options": ["true", "false", "Error", "undefined"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 15,
+      "explanation": "A variable declared without an initial value automatically gets the value undefined."
+    },
+    {
+      "categorySlug": "logic",
+      "title": "What does this loop print?",
+      "codeSnippet": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "options": ["0 1 2", "3 3 3", "0 0 0", "Error"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 20,
+      "explanation": "var isn't block-scoped; all the closures share the same variable i, which equals 3 once the loop ends."
+    },
+    {
+      "categorySlug": "logic",
+      "title": "What does this code print?",
+      "codeSnippet": "console.log([1, 2, 3] + [4, 5, 6]);",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "options": ["\"1,2,34,5,6\"", "[1, 2, 3, 4, 5, 6]", "Error", "NaN"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 20,
+      "explanation": "Arrays are converted to strings before concatenation: \"1,2,3\" + \"4,5,6\" = \"1,2,34,5,6\"."
+    },
+    {
+      "categorySlug": "logic",
+      "title": "What does this function return?",
+      "codeSnippet": "function foo() {\n  return\n  {\n    value: 42\n  };\n}\nconsole.log(foo());",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "options": ["{ value: 42 }", "undefined", "Syntax error", "42"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 20,
+      "explanation": "Automatic Semicolon Insertion (ASI) inserts a ; right after 'return', discarding the object on the next line."
+    },
+    {
+      "categorySlug": "logic",
+      "title": "What does this code print?",
+      "codeSnippet": "console.log(0.1 + 0.2 === 0.3);",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "options": ["true", "false", "Error", "Depends on the JS engine"],
+      "correctOptionIndex": 1,
+      "timeLimitSeconds": 25,
+      "explanation": "Binary floating point can't represent 0.1 and 0.2 exactly; the sum ends up slightly different from 0.3."
+    },
+    {
+      "categorySlug": "logic",
+      "title": "What does this code print?",
+      "codeSnippet": "let a = [1, 2, 3];\nlet b = a;\nb = [4, 5, 6];\nconsole.log(a);",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "options": ["[1, 2, 3]", "[4, 5, 6]", "Error", "[1, 2, 3, 4, 5, 6]"],
+      "correctOptionIndex": 0,
+      "timeLimitSeconds": 25,
+      "explanation": "Reassigning b to a new array doesn't affect a — a still points to the original [1, 2, 3]."
+    }
+  ]
+}
