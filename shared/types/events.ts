@@ -2,7 +2,7 @@ import type { Category, PublicQuestion } from "./question";
 import type { AnswerDistribution, DifficultyFilter, LeaderboardEntry, PublicPlayer } from "./room";
 
 export interface CreateRoomPayload {
-  categoryId: string;
+  categoryIds: string[];
   difficulty: DifficultyFilter;
   questionCount: number;
 }

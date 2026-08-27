@@ -14,7 +14,7 @@ export default function HostPage() {
   const game = useGame();
 
   const [categories, setCategories] = useState<Category[]>([]);
-  const [categoryId, setCategoryId] = useState("");
+  const [categoryIds, setCategoryIds] = useState<string[]>([]);
   const [difficulty, setDifficulty] = useState<DifficultyFilter>("MIXED");
   const [questionCount, setQuestionCount] = useState(10);
   const [setupError, setSetupError] = useState<string | null>(null);
@@ -22,13 +22,19 @@ export default function HostPage() {
   useEffect(() => {
     socket.emit("get_categories", (list) => {
       setCategories(list);
-      if (list.length > 0) setCategoryId((current) => current || list[0].id);
+      setCategoryIds((current) => (current.length > 0 ? current : list.length > 0 ? [list[0].id] : []));
     });
   }, [socket]);
 
+  function toggleCategory(id: string) {
+    setCategoryIds((current) =>
+      current.includes(id) ? current.filter((c) => c !== id) : [...current, id],
+    );
+  }
+
   async function handleCreateRoom() {
     setSetupError(null);
-    const response = await game.createRoom({ categoryId, difficulty, questionCount });
+    const response = await game.createRoom({ categoryIds, difficulty, questionCount });
     if (!response.ok) setSetupError(response.error ?? "Could not create the room.");
   }
 
@@ -38,20 +44,29 @@ export default function HostPage() {
       <div className="mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-6 px-4">
         <h1 className="text-3xl font-bold">Create a new room</h1>
 
-        <label className="flex flex-col gap-1">
-          <span className="text-sm text-slate-400">Category</span>
-          <select
-            className="rounded-lg bg-slate-800 px-4 py-3 text-lg"
-            value={categoryId}
-            onChange={(e) => setCategoryId(e.target.value)}
-          >
-            {categories.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="flex flex-col gap-1">
+          <span className="text-sm text-slate-400">Categories</span>
+          <div className="flex flex-wrap gap-2">
+            {categories.map((c) => {
+              const selected = categoryIds.includes(c.id);
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => toggleCategory(c.id)}
+                  aria-pressed={selected}
+                  className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
+                    selected
+                      ? "bg-indigo-500 text-white"
+                      : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                  }`}
+                >
+                  {c.name}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         <label className="flex flex-col gap-1">
           <span className="text-sm text-slate-400">Difficulty</span>
@@ -86,7 +101,7 @@ export default function HostPage() {
 
         <button
           onClick={handleCreateRoom}
-          disabled={!categoryId}
+          disabled={categoryIds.length === 0}
           className="rounded-xl bg-indigo-500 px-6 py-4 text-lg font-semibold text-white shadow-lg transition hover:bg-indigo-400 disabled:opacity-50"
         >
           Create room

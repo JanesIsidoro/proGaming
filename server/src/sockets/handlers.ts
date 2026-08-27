@@ -19,19 +19,21 @@ export function registerSocketHandlers(io: GameServer, gameState: GameStateManag
     });
 
     socket.on("create_room", async (payload, callback) => {
-      const { categoryId, difficulty, questionCount } = payload ?? {};
-      if (!categoryId || !VALID_DIFFICULTIES.has(difficulty) || !Number.isInteger(questionCount)) {
+      const { categoryIds, difficulty, questionCount } = payload ?? {};
+      const hasValidCategories =
+        Array.isArray(categoryIds) && categoryIds.length > 0 && categoryIds.every((id) => typeof id === "string" && id);
+      if (!hasValidCategories || !VALID_DIFFICULTIES.has(difficulty) || !Number.isInteger(questionCount)) {
         callback({ ok: false, error: "Invalid parameters for creating the room." });
         return;
       }
       const clampedCount = Math.min(MAX_QUESTIONS, Math.max(MIN_QUESTIONS, questionCount));
-      const questions = await getRandomQuestions(categoryId, difficulty, clampedCount);
+      const questions = await getRandomQuestions(categoryIds, difficulty, clampedCount);
       if (questions.length === 0) {
-        callback({ ok: false, error: "No questions found for that category/difficulty." });
+        callback({ ok: false, error: "No questions found for those categories/difficulty." });
         return;
       }
 
-      const room = gameState.createRoom({ hostSocketId: socket.id, categoryId, difficulty, questions });
+      const room = gameState.createRoom({ hostSocketId: socket.id, categoryIds, difficulty, questions });
       socket.data.roomCode = room.code;
       socket.data.role = "host";
       socket.join(room.code);

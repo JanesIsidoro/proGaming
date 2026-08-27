@@ -39,7 +39,7 @@ describe("GameStateManager", () => {
     for (let i = 0; i < 25; i++) {
       const room = gameState.createRoom({
         hostSocketId: `host-${i}`,
-        categoryId: "cat-1",
+        categoryIds: ["cat-1"],
         difficulty: "MIXED",
         questions: [makeQuestion()],
       });
@@ -53,7 +53,7 @@ describe("GameStateManager", () => {
     const gameState = new GameStateManager(makeFakeIo());
     const room = gameState.createRoom({
       hostSocketId: "host-1",
-      categoryId: "cat-1",
+      categoryIds: ["cat-1"],
       difficulty: "MIXED",
       questions: [makeQuestion()],
     });
@@ -67,7 +67,7 @@ describe("GameStateManager", () => {
     const gameState = new GameStateManager(makeFakeIo());
     const room = gameState.createRoom({
       hostSocketId: "host-1",
-      categoryId: "cat-1",
+      categoryIds: ["cat-1"],
       difficulty: "MIXED",
       questions: [makeQuestion()],
     });
@@ -80,7 +80,7 @@ describe("GameStateManager", () => {
     const gameState = new GameStateManager(makeFakeIo());
     const room = gameState.createRoom({
       hostSocketId: "host-1",
-      categoryId: "cat-1",
+      categoryIds: ["cat-1"],
       difficulty: "MIXED",
       questions: [makeQuestion(), makeQuestion()],
     });
@@ -98,7 +98,7 @@ describe("GameStateManager", () => {
     const gameState = new GameStateManager(makeFakeIo());
     const room = gameState.createRoom({
       hostSocketId: "host-1",
-      categoryId: "cat-1",
+      categoryIds: ["cat-1"],
       difficulty: "MIXED",
       questions: [makeQuestion({ timeLimitSeconds: 20, correctOptionIndex: 2 })],
     });
@@ -117,7 +117,7 @@ describe("GameStateManager", () => {
     const gameState = new GameStateManager(makeFakeIo());
     const room = gameState.createRoom({
       hostSocketId: "host-1",
-      categoryId: "cat-1",
+      categoryIds: ["cat-1"],
       difficulty: "MIXED",
       questions: [makeQuestion(), makeQuestion()],
     });
@@ -134,7 +134,7 @@ describe("GameStateManager", () => {
     const gameState = new GameStateManager(makeFakeIo());
     const room: Room = gameState.createRoom({
       hostSocketId: "host-1",
-      categoryId: "cat-1",
+      categoryIds: ["cat-1"],
       difficulty: "MIXED",
       questions: [makeQuestion(), makeQuestion()],
     });
@@ -160,7 +160,7 @@ describe("GameStateManager", () => {
     const gameState = new GameStateManager(makeFakeIo());
     const room = gameState.createRoom({
       hostSocketId: "host-1",
-      categoryId: "cat-1",
+      categoryIds: ["cat-1"],
       difficulty: "MIXED",
       questions: [makeQuestion()],
     });

@@ -13,7 +13,7 @@ type GameServer = Server<ClientToServerEvents, ServerToClientEvents, Record<stri
 
 export interface CreateRoomInput {
   hostSocketId: string;
-  categoryId: string;
+  categoryIds: string[];
   difficulty: DifficultyFilter;
   questions: Question[];
 }
@@ -37,13 +37,13 @@ export class GameStateManager {
     return code;
   }
 
-  createRoom({ hostSocketId, categoryId, difficulty, questions }: CreateRoomInput): Room {
+  createRoom({ hostSocketId, categoryIds, difficulty, questions }: CreateRoomInput): Room {
     const room: Room = {
       code: this.generateRoomCode(),
       hostSocketId,
       hostReconnectToken: randomUUID(),
       createdAt: Date.now(),
-      categoryId,
+      categoryIds,
       difficulty,
       questions,
       currentQuestionIndex: -1,

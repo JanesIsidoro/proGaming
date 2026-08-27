@@ -19,12 +19,12 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 export async function getRandomQuestions(
-  categoryId: string,
+  categoryIds: string[],
   difficulty: DifficultyFilter,
   count: number,
 ): Promise<Question[]> {
   const where = {
-    categoryId,
+    categoryId: { in: categoryIds },
     ...(difficulty === "MIXED" ? {} : { difficulty }),
   };
 

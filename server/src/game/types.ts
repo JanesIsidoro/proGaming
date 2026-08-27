@@ -24,7 +24,7 @@ export interface Room {
   hostSocketId: string;
   hostReconnectToken: string;
   createdAt: number;
-  categoryId: string;
+  categoryIds: string[];
   difficulty: DifficultyFilter;
   questions: Question[];
   currentQuestionIndex: number;
