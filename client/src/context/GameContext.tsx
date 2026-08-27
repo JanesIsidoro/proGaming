@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useSocket } from "./SocketContext";
 import type {
   CreateRoomPayload,
@@ -50,9 +50,18 @@ interface GameContextValue extends GameState {
 
 const GameContext = createContext<GameContextValue | null>(null);
 
+// Present only when this tab was opened by gamepoolhub's party-vote handoff
+// (window.open(gameUrl + '?hubOrigin=...')). Used to report the created
+// room's join URL back to the hub so voters can be auto-redirected without
+// scanning a new QR code. Absent on a normal, direct visit.
+const hubOrigin = new URLSearchParams(window.location.search).get("hubOrigin");
+
 export function GameProvider({ children }: { children: ReactNode }) {
   const { socket } = useSocket();
   const [state, setState] = useState<GameState>(initialState);
+  // "room_created" and the create_room ack can both fire for the same room —
+  // guard so the hub only ever gets notified once.
+  const hasNotifiedHubRef = useRef(false);
 
   useEffect(() => {
     const onRoomCreated = ({ roomCode }: { roomCode: string }) => {
@@ -110,6 +119,17 @@ export function GameProvider({ children }: { children: ReactNode }) {
         socket.emit("create_room", payload, (response) => {
           if (response.ok && response.roomCode) {
             setState((s) => ({ ...s, roomCode: response.roomCode!, phase: "LOBBY" }));
+            if (hubOrigin && !hasNotifiedHubRef.current) {
+              hasNotifiedHubRef.current = true;
+              window.opener?.postMessage(
+                {
+                  type: "GAMEPOOLHUB_ROOM_CREATED",
+                  roomCode: response.roomCode,
+                  joinUrl: `${window.location.origin}/join?room=${response.roomCode}`,
+                },
+                hubOrigin,
+              );
+            }
           }
           resolve(response);
         });
