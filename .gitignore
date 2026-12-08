@@ -8,3 +8,34 @@ build/
 coverage/
 server/prisma/migrations/dev.db*
 .vite/
+
+# --- Segurança: nunca versionar credenciais ou dados locais ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.dump
+*.bak
+credentials*.json
+service-account*.json
+.npmrc
+.claude/settings.local.json
+
+# --- Build / logs / SO ---
+node_modules/
+dist/
+build/
+coverage/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
